@@ -1,0 +1,26 @@
+
+name: Build Pocket Royale 3DS
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm
+      options: --user 1001
+
+    steps:
+      - name: Download game source
+        uses: actions/checkout@v4
+
+      - name: Compile Nintendo 3DS game
+        run: make -j2
+
+      - name: Upload 3DS game
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketRoyale-3DS
+          path: PocketRoyale.3dsx
