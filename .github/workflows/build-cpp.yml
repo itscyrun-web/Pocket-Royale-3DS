@@ -1,0 +1,36 @@
+name: Build Pocket Royale (C++)
+
+on:
+  push:
+    paths:
+      - "ChaosIsland3DS/**"
+      - ".github/workflows/build-cpp.yml"
+  workflow_dispatch:
+
+jobs:
+  build-3ds:
+    name: Compile C++ for Nintendo 3DS
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Check devkitPro toolchain
+        run: |
+          echo "DEVKITPRO=$DEVKITPRO"
+          echo "DEVKITARM=$DEVKITARM"
+          test -f "$DEVKITARM/base_rules"
+
+      - name: Compile C++ game
+        working-directory: ChaosIsland3DS
+        run: make -j2
+
+      - name: Upload 3DSX build
+        uses: actions/upload-artifact@v5
+        with:
+          name: PocketRoyale-3DS
+          path: ChaosIsland3DS/PocketRoyale.3dsx
+          if-no-files-found: error
