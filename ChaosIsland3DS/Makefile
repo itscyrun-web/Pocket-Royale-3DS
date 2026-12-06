@@ -1,7 +1,10 @@
-# Pocket Royale: Chaos Island - Nintendo 3DS homebrew
+# Pocket Royale: Chaos Island - Nintendo 3DS C++ homebrew
 # Requires devkitPro, devkitARM, libctru, citro3d and citro2d.
 ifeq ($(strip $(DEVKITPRO)),)
 $(error "Please set DEVKITPRO in your environment. See https://devkitpro.org/wiki/Getting_Started")
+endif
+ifeq ($(strip $(DEVKITARM)),)
+$(error "Please set DEVKITARM in your environment.")
 endif
 
 TARGET      := PocketRoyale
@@ -18,7 +21,7 @@ LIBDIRS     :=
 .PHONY: all clean
 all: $(TARGET).3dsx
 
-include $(DEVKITPRO)/libctru/base_rules
+include $(DEVKITARM)/base_rules
 
 clean:
 	@rm -fr $(BUILD) $(TARGET).3dsx $(TARGET).elf $(TARGET).smdh $(TARGET).map
