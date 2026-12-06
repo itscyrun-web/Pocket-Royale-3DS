@@ -66,7 +66,7 @@ export _3DSXFLAGS += --smdh=$(CURDIR)/$(TARGET).smdh
 endif
 
 .PHONY: all clean
-all: $(BUILD) $(DEPSDIR)
+all: $(BUILD)
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
 $(BUILD):
