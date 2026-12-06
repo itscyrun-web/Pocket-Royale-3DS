@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Download game source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Compile game
         run: make -j2
