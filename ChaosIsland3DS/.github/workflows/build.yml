@@ -17,7 +17,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile Nintendo 3DS game
-        run: make -j2
+working-directory: ChaosIsland3DS
+run: make -j2
 
       - name: Upload 3DS game
         uses: actions/upload-artifact@v4
