@@ -14,9 +14,8 @@ jobs:
     steps:
     - uses: actions/checkout@v5
   
-
-    - name: configure
-      run: ./configure
+     - name: Compile Nintendo 3DS game
+  run: make -j2
 
     - name: Install dependencies
       run: make
