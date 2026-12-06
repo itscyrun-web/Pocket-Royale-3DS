@@ -32,6 +32,8 @@ struct Crystal { float x, y; bool taken; };
 static float px = 2.5f, py = 2.5f, pa = 0.0f;
 static int health = 100, ammo = 12, crystals = 0, score = 0, wave = 1;
 static bool gameOver = false, won = false;
+static C3D_RenderTarget* topTarget = nullptr;
+static C3D_RenderTarget* bottomTarget = nullptr;
 static Enemy enemies[] = {
     {7.5f, 2.5f, 2, true}, {12.5f, 5.5f, 2, true},
     {4.5f, 10.5f, 2, true}, {11.5f, 12.5f, 2, true},
@@ -54,11 +56,11 @@ static bool wallAt(float x, float y) {
 static float dist(float x1, float y1, float x2, float y2) {
     float dx=x1-x2, dy=y1-y2; return sqrtf(dx*dx+dy*dy);
 }
-static void rect(C2D_Target* t, float x,float y,float w,float h,u32 c) {
+static void rect(C3D_RenderTarget* t, float x,float y,float w,float h,u32 c) {
     C2D_DrawRectSolid(x,y,w,h,0.0f,c);
 }
 static void drawWorld() {
-    C2D_Target* top = C2D_GetScreenTarget(GFX_TOP);
+    C3D_RenderTarget* top = topTarget;
     C2D_TargetClear(top, rgba(15,20,38));
     C2D_SceneBegin(top);
 
@@ -128,7 +130,7 @@ static void drawWorld() {
     rect(top,199,115,2,9,rgba(255,255,255));
 
     // Lower screen: mini-map and status panel.
-    C2D_Target* bottom=C2D_GetScreenTarget(GFX_BOTTOM);
+    C3D_RenderTarget* bottom=bottomTarget;
     C2D_TargetClear(bottom,rgba(13,17,27));
     C2D_SceneBegin(bottom);
     rect(bottom,8,8,144,144,rgba(25,31,42));
@@ -246,6 +248,8 @@ int main(int argc,char* argv[]) {
     C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
     C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
     C2D_Prepare();
+    topTarget = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
+    bottomTarget = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
     resetGame();
 
     while(aptMainLoop()) {
